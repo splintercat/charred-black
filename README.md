@@ -6,10 +6,19 @@ The unofficial, online, Burning Wheel Gold (+Codex) character burner. Adapted fr
 
 * `Dockerfile` and `Dockerfile.dev` - Container definition files. The dev container has automated reloading if you mount the container's filesystem to the host machine. If you are unfamiliar with Docker, this app uses Sinatra and you can _probably_ get by with a bundle install and `ruby ./src/app.rb`.
 * `src/data` - Binaries and data files for lifepaths live here, see `dark_elf` and `wizard` directory for well-defined examples
-* `src/lib` - Ruby scripts for caching, PDF generation, and data loading
+* `src/lib` - Ruby scripts for caching, editable PDF generation (`pdf.rb`, `acroform.rb`), and data loading
 * `src/public` - Javascript and CSS
 * `src/views` - HTML templates
 * `src/app.rb` - The webapp, uses Sinatra
+
+## Editable PDF Character Sheets
+
+"Create PDF Character Sheet" outputs a fillable PDF 1.7 (AcroForm) version of the full Burning Wheel Gold character sheet (pre-populated with burned character data plus blank text fields and clickable checkboxes for Beliefs, Instincts, Artha, Notes/Spells, Skills Being Learned, Practice Log, advancement test tracks, Weapons & Armor, PTGS injuries, and Wounds), followed by Page 3+ with Trait descriptions and Attribute Questions.
+
+### Implementation & Future Notes
+
+* **Current approach (Pure-Ruby AcroForm in Prawn):** `src/lib/acroform.rb` emits PDF AcroForm `/Widget` annotations and appearance streams directly via Prawn's `PDF::Core` object store on top of `src/data/gold.pdf`. This keeps PDF generation self-contained in-process with zero external PDF binaries.
+* **Alternative to consider later (Fillable Template PDF):** If the sheet layout changes frequently or additional sheet variants are added, maintaining a visually-authored fillable template PDF and populating its fields at runtime (e.g., via `hexapdf` or `pdftk`/`pdf-forms`, then appending the Traits/Questions pages) would separate form field layout from Ruby code.
 
 ## Beliefs
 
